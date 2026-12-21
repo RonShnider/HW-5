@@ -19,7 +19,7 @@ class body:
 
     def add_heat ( self , heat ):
         delta_t = heat / (self.mass * self.heat_capacity)
-        self.temperature = self.temperature * delta_t
+        self.temperature = self.temperature + delta_t
         return self.temperature
 
 
@@ -30,8 +30,8 @@ if __name__ == "__main__" :
     print("after adding 20 J : " , after_first)
     after_second = test_body.add_heat(-40)
     print("after adding -40 J : " , after_second)
-    if abs(after_first - 201.33) < 0.001 and abs(after_second-198.667) < 0.001 :
+    if abs(after_first - 201.3333) < 0.001 and abs(after_second-198.6667) < 0.001 :
         print("add_heat work")
-    else
+    else:
         print("add_heat wrong")
         

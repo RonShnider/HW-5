@@ -1,0 +1,139 @@
+QWidget 
+{
+    background-color: #fdf6ec;
+    color: #3b2a1f;
+    font-size: 10pt;
+}
+
+QLabel#main_title, QLabel#about_title 
+{
+    font-size: 17pt;
+    font-weight: bold;
+    color: #c2410c;
+}
+
+QLabel#link_bar 
+{
+    background-color: #9ca3af;
+    border: 1px solid #6b7280;
+    border-radius: 4px;
+}
+
+QLabel#clock_label 
+{
+    font-size: 11pt;
+    font-weight: bold;
+    color: #7c2d12;
+}
+
+QLabel#note_label, QLabel#info_text 
+{
+    color: #6b5444;
+    font-style: italic;
+}
+
+QLabel#picture_label 
+{
+    border: 3px solid #ea580c;
+    border-radius: 6px;
+}
+
+QLabel#author_label 
+{
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+QLabel#github_link
+ {
+    font-size: 11pt;
+}
+
+QDoubleSpinBox, QComboBox 
+{
+    background-color: white;
+    border: 1px solid #d6b89c;
+    border-radius: 5px;
+    padding: 3px 6px;
+}
+
+QDoubleSpinBox::up-button, QDoubleSpinBox::down-button 
+{
+    width: 18px;
+    background-color: #fbe3cf;
+    border-left: 1px solid #d6b89c;
+}
+
+QDoubleSpinBox::up-button:hover, QDoubleSpinBox::down-button:hover 
+{
+    background-color: #fdba74;
+}
+
+QDoubleSpinBox::up-arrow 
+{
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 5px solid #9a3412;
+    width: 0px;
+    height: 0px;
+}
+
+QDoubleSpinBox::down-arrow 
+{
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #9a3412;
+    width: 0px;
+    height: 0px;
+}
+
+QDoubleSpinBox:focus, QComboBox:focus 
+{
+    border: 2px solid #ea580c;
+}
+
+QDoubleSpinBox:read-only 
+{
+    background-color: #f3e8dc;
+    font-weight: bold;
+}
+
+QDoubleSpinBox:disabled 
+{
+    color: #a8a29e;
+}
+
+QPushButton 
+{
+    background-color: #ea580c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: bold;
+}
+
+QPushButton:hover 
+{
+    background-color: #f97316;
+}
+
+QPushButton:pressed 
+{
+    background-color: #9a3412;
+}
+
+QPushButton#run_btn 
+{
+    background-color: #16a34a;
+}
+
+QPushButton#run_btn:hover 
+{
+    background-color: #22c55e;
+}
+
+QPushButton#run_btn:checked 
+{
+    background-color: #dc2626;
+}
