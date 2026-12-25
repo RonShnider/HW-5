@@ -213,4 +213,13 @@ class HeatTransfer(QWidget):
             self.run_btn.setChecked(False)
             self.clock_label.setText(f"Equal temperatures after {self.counter * self.dt:.2f} s")
 
+
     
+    def set_inputs_enabled(self, enabled):
+        self.body1_slider.setEnabled(enabled)
+        self.body2_slider.setEnabled(enabled)
+        self.body1_mass_box.setEnabled(enabled)
+        self.body2_mass_box.setEnabled(enabled)
+        self.body1_cap_box.setEnabled(enabled)
+        self.body2_cap_box.setEnabled(enabled)
+        self.conductivity_box.setEnabled(enabled)
