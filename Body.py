@@ -1,4 +1,4 @@
-class body:
+class Body:
     def __init__( self, mass , heat_capacity , temperature ):
         if mass <= 0 :
             print(" mass must be bigger than 0 , use 1 [kg] instead ")
