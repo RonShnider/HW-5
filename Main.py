@@ -184,3 +184,33 @@ class HeatTransfer(QWidget):
             self.timer.stop()
             self.run_btn.setText("Start")
             self.set_inputs_enabled(True)
+
+    
+    def timer_method(self):
+        self.time_list.append(self.counter * self.dt)
+        self.body1_temperatures.append(self.body1.temperature)
+        self.body2_temperatures.append(self.body2.temperature)
+        self.counter = self.counter + 1
+
+        conductivity = self.conductivity_box.value()
+        I1 = conductivity * (self.body2.temperature - self.body1.temperature)
+        I2 = conductivity * (self.body1.temperature - self.body2.temperature)
+        Q1 = I1 * self.dt
+        Q2 = I2 * self.dt
+
+        T1 = self.body1.add_heat(Q1)
+        T2 = self.body2.add_heat(Q2)
+
+
+        self.body1_slider.setValue(int(T1))
+        self.body1_temp_box.setValue(T1)
+        self.body2_slider.setValue(int(T2))
+        self.body2_temp_box.setValue(T2)
+        self.clock_label.setText(f"Time: {self.counter * self.dt:.2f} s")
+
+        
+        if abs(T1 - T2) < 0.01:
+            self.run_btn.setChecked(False)
+            self.clock_label.setText(f"Equal temperatures after {self.counter * self.dt:.2f} s")
+
+    
