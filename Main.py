@@ -156,3 +156,9 @@ class HeatTransfer(QWidget):
         self.body1_temp_box.setValue(value)
         red = int(255 * value / 200)
         self.body1_panel.setStyleSheet(f"background-color: rgb({red}, 0, 0); border-radius: 8px;")
+
+    
+    def right_temperature_changed(self, value):
+        self.body2_temp_box.setValue(value)
+        red = int(255 * value / 200)
+        self.body2_panel.setStyleSheet(f"background-color: rgb({red}, 0, 0); border-radius: 8px;")
