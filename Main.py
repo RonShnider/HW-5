@@ -162,3 +162,25 @@ class HeatTransfer(QWidget):
         self.body2_temp_box.setValue(value)
         red = int(255 * value / 200)
         self.body2_panel.setStyleSheet(f"background-color: rgb({red}, 0, 0); border-radius: 8px;")
+
+
+
+    
+    def start_stop_button_method(self, checked):
+        if checked:
+            self.run_btn.setText("Stop")
+            self.body1 = Body(self.body1_mass_box.value(), self.body1_cap_box.value(),
+                              self.body1_temp_box.value())
+            self.body2 = Body(self.body2_mass_box.value(), self.body2_cap_box.value(),
+                              self.body2_temp_box.value())
+            self.set_inputs_enabled(False)
+
+            self.counter = 0
+            self.time_list = []
+            self.body1_temperatures = []
+            self.body2_temperatures = []
+            self.timer.start(10)        
+        else:
+            self.timer.stop()
+            self.run_btn.setText("Start")
+            self.set_inputs_enabled(True)
