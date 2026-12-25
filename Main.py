@@ -223,3 +223,24 @@ class HeatTransfer(QWidget):
         self.body1_cap_box.setEnabled(enabled)
         self.body2_cap_box.setEnabled(enabled)
         self.conductivity_box.setEnabled(enabled)
+
+    
+    def open_graph_window(self):
+        self.graph_window.show()
+
+    def open_about_window(self):
+        self.about_window.show()
+
+    def closeEvent(self, event):
+        self.timer.stop()
+        self.graph_window.close()
+        self.about_window.close()
+
+
+if __name__ == "__main__":
+    app = QApplication()
+    with open("style.qss") as f:
+        app.setStyleSheet(f.read())
+    window = HeatTransfer()
+    window.show()
+    app.exec()
