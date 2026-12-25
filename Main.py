@@ -31,7 +31,7 @@ class HeatTransfer(QWidget):
     
     def setupUI(self):
         self.setWindowTitle("Heat Transfer Simulator")
-        self.setFixedSize(700, 450)
+        self.setFixedSize(700, 490)
 
         self.title_label = QLabel("Heat Conduction Between Two Bodies", self)
         self.title_label.setObjectName("main_title")
@@ -133,18 +133,22 @@ class HeatTransfer(QWidget):
         self.run_btn.setCheckable(True)
         self.run_btn.toggled.connect(self.start_stop_button_method)
 
+        self.reset_btn = QPushButton("Reset", self)
+        self.reset_btn.setObjectName("reset_btn")
+        self.reset_btn.setGeometry(290, 300, 120, 34)
+        self.reset_btn.clicked.connect(self.reset_all)
+
         self.graphs_btn = QPushButton("Graphs", self)
-        self.graphs_btn.setGeometry(290, 300, 120, 34)
+        self.graphs_btn.setGeometry(290, 340, 120, 34)
         self.graphs_btn.clicked.connect(self.open_graph_window)
 
-        
         self.about_btn = QPushButton("About", self)
-        self.about_btn.setGeometry(290, 340, 120, 34)
+        self.about_btn.setGeometry(290, 380, 120, 34)
         self.about_btn.clicked.connect(self.open_about_window)
 
         self.clock_label = QLabel("Time: 0.00 s", self)
         self.clock_label.setObjectName("clock_label")
-        self.clock_label.setGeometry(0, 395, 700, 30)
+        self.clock_label.setGeometry(0, 435, 700, 30)
         self.clock_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.left_temperature_changed(0)
@@ -213,7 +217,27 @@ class HeatTransfer(QWidget):
             self.run_btn.setChecked(False)
             self.clock_label.setText(f"Equal temperatures after {self.counter * self.dt:.2f} s")
 
+    def reset_all(self):
+        self.run_btn.setChecked(False)
 
+        self.body1_slider.setValue(0)
+        self.body2_slider.setValue(0)
+        self.left_temperature_changed(0)
+        self.right_temperature_changed(0)
+        self.body1_mass_box.setValue(10.0)
+        self.body2_mass_box.setValue(10.0)
+        self.body1_cap_box.setValue(0.4)
+        self.body2_cap_box.setValue(0.4)
+        self.conductivity_box.setValue(1.0)
+
+        self.body1 = None
+        self.body2 = None
+        self.counter = 0
+        self.time_list = []
+        self.body1_temperatures = []
+        self.body2_temperatures = []
+        self.clock_label.setText("Time: 0.00 s")
+        self.graph_window.clear_plot()
     
     def set_inputs_enabled(self, enabled):
         self.body1_slider.setEnabled(enabled)
@@ -223,6 +247,9 @@ class HeatTransfer(QWidget):
         self.body1_cap_box.setEnabled(enabled)
         self.body2_cap_box.setEnabled(enabled)
         self.conductivity_box.setEnabled(enabled)
+
+
+
 
     
     def open_graph_window(self):

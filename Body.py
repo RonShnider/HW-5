@@ -24,7 +24,7 @@ class Body:
 
 
 if __name__ == "__main__" :
-    test_body = body(100,0.15,200)
+    test_body = Body(100,0.15,200)
     print("start temperature :" ,test_body.temperature)
     after_first = test_body.add_heat(20)
     print("after adding 20 J : " , after_first)
